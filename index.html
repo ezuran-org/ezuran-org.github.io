@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="EZURAN Initiative studies shared failure in AI systems and in the oversight meant to catch it.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://ezuran.org/">
+<link rel="alternate" hreflang="ar" href="https://ezuran.org/ar/">
+<title>EZURAN Initiative</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Sans+Arabic:wght@500&display=swap">
+<style>
+body{margin:0}
+/* Layout: one 1080px column; a quiet header, a two-part hero (thesis + diagram), then alternating plain and tinted bands */
+:root{
+  --paper:#f6f7f7; --surface:#ffffff; --tint:#ecf1f1; --ink:#172b37; --muted:#4b5d68;
+  --line:#d9e0e2; --teal:#2a7a6c; --teal-soft:#d6ebe6;
+  --display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0f1a20; --surface:#15232b; --tint:#132027; --ink:#e8eef0; --muted:#a3b2b9;
+  --line:#26363f; --teal:#4fb3a1; --teal-soft:#1d3a36; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f1a20; --surface:#15232b; --tint:#132027; --ink:#e8eef0; --muted:#a3b2b9;
+  --line:#26363f; --teal:#4fb3a1; --teal-soft:#1d3a36; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.65 var(--body)}
+a{color:var(--teal);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:2px}
+.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band.tint{background:var(--tint)}
+.wrap{max-width:1080px;margin:0 auto;padding-block:72px}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;line-height:1.1}
+h2{font-size:clamp(2rem,4.5vw,2.8rem)}
+h3{font-size:1.55rem}
+p{margin:0;max-width:65ch}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.stack{display:grid;gap:18px}
+
+/* header */
+header.band{border-bottom:1px solid var(--line);background:var(--paper)}
+.top{max-width:1080px;margin:0 auto;padding-block:16px;display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand svg{width:34px;height:34px;flex:none}
+.brand span{font-family:var(--display);font-weight:600;font-size:1.45rem;letter-spacing:.06em}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+nav{align-items:center}
+nav a.lang{font-family:"IBM Plex Sans Arabic",var(--body);font-size:.9rem;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+nav a.lang:hover{border-color:var(--teal)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.4rem);letter-spacing:-.005em}
+.hero .lede{font-size:1.15rem;color:var(--muted)}
+.tagline{display:flex;align-items:center;gap:12px;font-size:.9rem;font-weight:500;color:var(--ink)}
+.tagline::before{content:"";width:28px;height:3px;border-radius:2px;background:var(--teal);flex:none}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:10px}
+
+/* branches */
+.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.branch{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.branch .q{font-weight:600}
+.branch p{color:var(--muted);font-size:.97rem}
+.branch .tag{margin-top:auto;padding-top:8px;font-size:.82rem;color:var(--teal);font-weight:600}
+
+/* work list */
+.work{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.work li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 28px;padding-block:20px;border-bottom:1px solid var(--line)}
+.work .kind{font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.work h3{font-size:1.3rem}
+.work p{color:var(--muted);font-size:.95rem}
+.note{font-size:.88rem;color:var(--muted)}
+
+/* principles + stages */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+ul.rules{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+ul.rules li{position:relative;padding-left:26px}
+ul.rules li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:3px;border-radius:2px;background:var(--teal)}
+.stage{border-left:3px solid var(--line);padding:4px 0 4px 18px;display:grid;gap:6px}
+.stage.now{border-left-color:var(--teal)}
+.stage .when{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+
+/* founder + contact */
+.founder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;display:grid;gap:12px}
+.contact .addr{font-family:var(--body);font-weight:600;font-size:1.05rem;user-select:all}
+
+/* entry points */
+.ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cta{display:grid;gap:8px;padding:24px 26px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .15s}
+.cta:hover{border-color:var(--teal)}
+.cta h3{font-size:1.45rem}
+.cta p{color:var(--muted);font-size:.95rem}
+.cta .go{font-weight:600;color:var(--teal);font-size:.92rem}
+
+/* theory of change */
+.change{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px;counter-reset:none}
+.step{position:relative;display:grid;gap:8px;padding:22px 24px;border-top:3px solid var(--line)}
+.step.end{border-top-color:var(--teal)}
+.step .when{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.step.end .when{color:var(--teal)}
+.step p{color:var(--muted);font-size:.97rem}
+
+/* values */
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}
+.value{display:grid;gap:8px}
+.value h3{font-size:1.35rem}
+.value p{color:var(--muted);font-size:.95rem}
+
+/* who we work with */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tabs button{font:inherit;font-size:.93rem;font-weight:500;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.panel{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.panel .lbl{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;display:block}
+.panel p{font-size:.97rem}
+
+.feedback{border-top:1px solid var(--line);padding-top:14px;font-size:.92rem;color:var(--muted)}
+
+@media (max-width:860px){
+  .ctas,.change,.values,.panel{grid-template-columns:1fr}
+}
+
+footer.band{border-top:1px solid var(--line)}
+footer .wrap{padding-block:32px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;font-size:.88rem;color:var(--muted)}
+footer .brand span{font-size:1.15rem}
+
+@media (max-width:860px){
+  .hero,.two,.founder{grid-template-columns:1fr;gap:36px}
+  .branches{grid-template-columns:1fr}
+  .work li{grid-template-columns:1fr}
+  .wrap{padding-block:52px}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="top">
+    <a class="brand" href="#top" aria-label="EZURAN Initiative, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M13 5 L51 5" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/>
+        <g fill="var(--ink)"><rect x="14" y="18" width="8" height="18" rx="1.5"/><rect x="28" y="11" width="8" height="25" rx="1.5"/><rect x="42" y="15" width="8" height="21" rx="1.5"/></g>
+        <g stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"><path d="M32 40 L32 60"/><path d="M32 42 C30 51 21 53 13 58"/><path d="M32 42 C34 51 43 53 51 58"/></g>
+      </svg>
+      <span>EZURAN</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#problem">The problem</a>
+      <a href="#branches">Branches</a>
+      <a href="#work">Research</a>
+      <a href="#with">Work with us</a>
+      <a href="#contact">Contact</a>
+      <a class="lang" href="/ar/" lang="ar" dir="rtl" hreflang="ar">العربية</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band">
+    <div class="wrap hero">
+      <div class="stack">
+        <span class="eyebrow">EZURAN Initiative</span>
+        <h1>AI systems built on the same foundations fail together.</h1>
+        <p class="lede">EZURAN studies shared failure in AI systems and in the oversight meant to catch it. We measure when many models, agents and reviewers miss the same thing, and we turn that evidence into better checks and better rules.</p>
+        <p class="tagline">Evaluation for Zero Undetected Risk in AI Networks</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 400 300" role="img" aria-label="Diagram: three AI systems that look separate all draw on one shared model and data source. A single check line crosses all three links.">
+          <g font-family="DM Sans, sans-serif" font-size="13" fill="var(--muted)">
+            <text x="20" y="24">What users see</text>
+            <text x="20" y="290">What they share</text>
+          </g>
+          <g fill="var(--surface)" stroke="var(--ink)" stroke-width="2">
+            <rect x="28" y="40" width="96" height="50" rx="6"/><rect x="152" y="40" width="96" height="50" rx="6"/><rect x="276" y="40" width="96" height="50" rx="6"/>
+          </g>
+          <g font-family="DM Sans, sans-serif" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">
+            <text x="76" y="70">Agent A</text><text x="200" y="70">Agent B</text><text x="324" y="70">Reviewer</text>
+          </g>
+          <g stroke="var(--ink)" stroke-width="2" fill="none"><path d="M76 90 L200 222"/><path d="M200 90 L200 222"/><path d="M324 90 L200 222"/></g>
+          <path d="M40 160 L360 160" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/>
+          <text x="362" y="150" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" fill="var(--teal)" text-anchor="end">shared check</text>
+          <rect x="120" y="222" width="160" height="44" rx="6" fill="var(--ink)"/>
+          <text x="200" y="249" font-family="DM Sans, sans-serif" font-size="13" font-weight="600" fill="var(--paper)" text-anchor="middle">Same model, same data</text>
+        </svg>
+        <figcaption>Three systems can look independent and still share one weak point. Adding more of them does not add safety if they all learned the same blind spot.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Ways in">
+    <div class="wrap ctas" style="padding-block:0 64px">
+      <a class="cta" href="#work">
+        <span class="eyebrow">Research &amp; tools</span>
+        <h3>Read the evidence</h3>
+        <p>Papers, open testbeds and replication packages on shared failure in AI systems.</p>
+        <span class="go">See the work →</span>
+      </a>
+      <a class="cta" href="#with">
+        <span class="eyebrow">Projects</span>
+        <h3>Work with us</h3>
+        <p>Join a project as a researcher, funder, company or policy team, and test whether your oversight is independent in fact.</p>
+        <span class="go">Find your role →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="band tint" id="problem">
+    <div class="wrap two">
+      <div class="stack">
+        <span class="eyebrow">The problem</span>
+        <h2>More layers of AI oversight can add less than they seem.</h2>
+      </div>
+      <div class="stack">
+        <p>Organizations are adding AI agents to make decisions and more AI or human reviewers to check them. Many of these systems are built on a small number of base models, trained on overlapping data, and checked by people who rely on the same tools.</p>
+        <p>When that happens, errors line up. One flaw can pass through every layer at once, and the harm lands hardest on the people and places with the fewest alternatives. Reliability engineering calls this common-cause failure. EZURAN brings those methods to AI.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="change">
+    <div class="wrap">
+      <div class="stack">
+        <span class="eyebrow">How we hope it changes</span>
+        <h2>From counting checks to measuring independence</h2>
+      </div>
+      <div class="change">
+        <div class="step">
+          <span class="when">Today</span>
+          <h3>Safety is counted in layers</h3>
+          <p>An AI system is called safe because another model or a human reviewed it. Nobody measures whether the reviewer shares its blind spots.</p>
+        </div>
+        <div class="step">
+          <span class="when">What EZURAN does</span>
+          <h3>Measure shared failure</h3>
+          <p>Testbeds with exact ground truth show when systems and their checkers fail together, and which design choices make them more independent.</p>
+        </div>
+        <div class="step end">
+          <span class="when">What changes</span>
+          <h3>Oversight that is independent in fact</h3>
+          <p>Companies, auditors and regulators can ask for evidence of independence, and set limits on how much critical work depends on one model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="branches">
+    <div class="wrap">
+      <div class="stack">
+        <span class="eyebrow">One purpose, three branches</span>
+        <h2>Each branch answers one question.</h2>
+      </div>
+      <div class="branches">
+        <article class="branch">
+          <h3>Shared Blind Spots</h3>
+          <p class="q">When do AI systems, and the people and AI that check them, fail together?</p>
+          <p>Experiments with many agents built on the same models or data, measures of joint failure, and tests of whether an AI reviewer adds independent oversight.</p>
+          <span class="tag">Multi-agent testing · Oversight independence</span>
+        </article>
+        <article class="branch">
+          <h3>Human–AI Authority</h3>
+          <p class="q">Which decisions should go to AI, and who keeps control?</p>
+          <p>Delegation, reliance and the reliability of decision tools, with a focus on small firms and on Morocco and the wider MENA region.</p>
+          <span class="tag">Delegation · Adoption in practice</span>
+        </article>
+        <article class="branch">
+          <h3>Policy &amp; Accountability</h3>
+          <p class="q">What rules, registries and liability follow from the evidence?</p>
+          <p>Turning findings into standards that regulators, insurers and companies can use, in the United States, the Gulf and North Africa.</p>
+          <span class="tag">Registries · Liability · Standards</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="with">
+    <div class="wrap">
+      <div class="stack">
+        <span class="eyebrow">Who we work with</span>
+        <h2>Five groups, one shared risk</h2>
+        <p>Shared failure affects everyone in the chain, from the teams that build AI systems to the people who live with their decisions. Choose a group to see how EZURAN works with it.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Groups EZURAN works with" id="tabs"></div>
+      <div class="panel" role="tabpanel" id="panel" aria-live="polite">
+        <div><span class="lbl">Who it includes</span><p id="p-who">University and independent researchers in AI safety, operations research, human factors and law.</p></div>
+        <div><span class="lbl">What EZURAN offers</span><p id="p-offer">Open testbeds with exact ground truth, shared measures of joint failure, and co-authored studies.</p></div>
+        <div><span class="lbl">What we ask</span><p id="p-ask">Run a study with us, test a method on our testbeds, or challenge our results.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="work">
+    <div class="wrap">
+      <div class="stack">
+        <span class="eyebrow">Work</span>
+        <h2>Where the evidence starts</h2>
+        <p class="note">Related work by the founder, published before the initiative was formed.</p>
+      </div>
+      <ul class="work">
+        <li>
+          <span class="kind">Testbed · Preprint</span>
+          <div class="stack" style="gap:6px">
+            <h3>MANGO Arena: Same Seeds, Different Chains</h3>
+            <p>An open testbed that runs LLM agents in a disrupted supply chain with exact ground truth. In the pilot, model-driven ordering amplified demand swings up to 179 times at the supplier. arXiv:2611.23613.</p>
+          </div>
+        </li>
+        <li>
+          <span class="kind">Paper · Under review</span>
+          <div class="stack" style="gap:6px">
+            <h3>Correlated Harm in the AI Forest</h3>
+            <p>An engineering perspective on governing many AI agents that share models and data, with a proposal for registries that track shared dependencies. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7745920" target="_blank" rel="noopener">SSRN 7745920</a>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="kind">Paper · Under review</span>
+          <div class="stack" style="gap:6px">
+            <h3>Order Matters</h3>
+            <p>Changing only the order of criteria in a common decision method changed the recommendation in 65 to 93 percent of problems. Replication package: <a href="https://doi.org/10.5281/zenodo.24293170" target="_blank" rel="noopener">doi:10.5281/zenodo.24293170</a>.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="stack">
+        <span class="eyebrow">How we work</span>
+        <h2>Three habits behind every project</h2>
+      </div>
+      <div class="values">
+        <div class="value"><h3>Ground truth first</h3><p>We test AI systems in settings where the right answer is known, so failure can be measured, not guessed.</p></div>
+        <div class="value"><h3>Many fields, one problem</h3><p>Engineers, social scientists, lawyers and practitioners look at the same failure from different sides.</p></div>
+        <div class="value"><h3>Open methods</h3><p>Code, data and measures are shared so others can repeat our work and find our mistakes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="principles">
+    <div class="wrap two">
+      <div class="stack">
+        <span class="eyebrow">Principles</span>
+        <h2>Independent by design</h2>
+        <ul class="rules">
+          <li>Research and any advisory work are kept in separate entities, under a written conflict-of-interest policy.</li>
+          <li>EZURAN never scores or certifies the AI systems of a client who pays it.</li>
+          <li>Methods, code and data are published openly wherever partners allow.</li>
+          <li>Funding sources are listed publicly.</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <span class="eyebrow">How it grows</span>
+        <div class="stage now">
+          <span class="when">Now</span>
+          <h3>EZURAN Initiative</h3>
+          <p>Research projects across the three branches: papers, open tools, benchmarks and policy work.</p>
+        </div>
+        <div class="stage">
+          <span class="when">Later</span>
+          <h3>EZURAN Institute</h3>
+          <p>A permanent home for the research, with a separate advisory arm that helps organizations and governments adopt and oversee AI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap founder">
+      <div class="stack">
+        <span class="eyebrow">Founder</span>
+        <h2>Sara Amar</h2>
+        <p>Sara Amar is an operations researcher and assistant professor of industrial and systems engineering. Her work asks when decisions can be delegated to AI, how oversight fails, and how failures spread when many AI agents share the same models, data and evidence. She brings methods from reliability engineering to AI governance, and has worked across the United States, the United Arab Emirates and Morocco.</p>
+      </div>
+      <div class="contact">
+        <span class="eyebrow">Contact</span>
+        <h3>Partner with EZURAN</h3>
+        <p>We welcome research partners, funders and organizations that want to test whether their AI oversight is independent in fact.</p>
+        <p class="addr">contact@ezuran.org</p>
+        <p class="feedback">Think this work could be better? Tell us what we got wrong. Criticism is part of the method.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span class="brand" style="margin-right:auto">
+      <svg viewBox="0 0 64 64" aria-hidden="true" style="width:24px;height:24px">
+        <path d="M13 5 L51 5" stroke="var(--teal)" stroke-width="5" stroke-linecap="round"/>
+        <g fill="var(--ink)"><rect x="14" y="18" width="8" height="18" rx="1.5"/><rect x="28" y="11" width="8" height="25" rx="1.5"/><rect x="42" y="15" width="8" height="21" rx="1.5"/></g>
+        <g stroke="var(--ink)" stroke-width="5" stroke-linecap="round" fill="none"><path d="M32 40 L32 60"/><path d="M32 42 C30 51 21 53 13 58"/><path d="M32 42 C34 51 43 53 51 58"/></g>
+      </svg>
+      <span>EZURAN Initiative</span>
+    </span>
+    <span>Evaluation for Zero Undetected Risk in AI Networks</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<script>
+const groups = [
+  { name: "Researchers", who: "University and independent researchers in AI safety, operations research, human factors and law.", offer: "Open testbeds with exact ground truth, shared measures of joint failure, and co-authored studies.", ask: "Run a study with us, test a method on our testbeds, or challenge our results." },
+  { name: "Funders", who: "Foundations, public research agencies and philanthropic programs focused on AI safety and governance.", offer: "A focused research agenda on a risk few groups measure, with open outputs and clear independence rules.", ask: "Fund a project, a testbed or a fellowship within one of the three branches." },
+  { name: "Companies", who: "Teams that build or deploy AI agents and AI reviewers, especially in supply chains, health and finance.", offer: "Evidence on whether your checks are independent of the systems they check, in a research setting.", ask: "Share a realistic use case or data for a joint study. Paying clients are never scored by the research team." },
+  { name: "Policymakers", who: "Regulators, standards bodies and government AI offices in the United States, the Gulf and North Africa.", offer: "Plain-language briefs, measures that can go into rules, and comments on consultations.", ask: "Tell us which decisions you need evidence for, and test our proposals against your cases." },
+  { name: "Communities", who: "People and small firms affected by AI decisions, especially where few alternatives exist.", offer: "Research questions shaped by real harms, and results shared in local languages.", ask: "Tell us where AI decisions fail you, and help us check whether our findings hold in your setting." }
+];
+const tabs = document.getElementById("tabs");
+const who = document.getElementById("p-who"), offer = document.getElementById("p-offer"), ask = document.getElementById("p-ask");
+function show(i){
+  [...tabs.children].forEach((b, j) => { b.setAttribute("aria-selected", j === i ? "true" : "false"); b.tabIndex = j === i ? 0 : -1; });
+  who.textContent = groups[i].who; offer.textContent = groups[i].offer; ask.textContent = groups[i].ask;
+}
+groups.forEach((g, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.role = "tab"; b.id = "tab-" + i; b.textContent = g.name;
+  b.setAttribute("aria-controls", "panel");
+  b.addEventListener("click", () => show(i));
+  b.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      const n = (i + (e.key === "ArrowRight" ? 1 : groups.length - 1)) % groups.length;
+      show(n); tabs.children[n].focus();
+    }
+  });
+  tabs.appendChild(b);
+});
+show(0);
+</script>
+
+</body>
+</html>
