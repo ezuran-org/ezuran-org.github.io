@@ -169,7 +169,7 @@ footer .brand span{font-size:1.15rem}
       <div class="stack">
         <span class="eyebrow">EZURAN Initiative</span>
         <h1>AI systems built on the same foundations fail together.</h1>
-        <p class="lede">EZURAN studies shared failure in AI systems and in the oversight meant to catch it. We measure when many models, agents and reviewers miss the same thing, and we turn that evidence into better checks and better rules.</p>
+        <p class="lede">EZURAN studies shared failure in AI systems and in the oversight meant to catch it. We measure when many models, agents and reviewers miss the same thing, study who bears the harm when they fail together, and turn that evidence into better checks and better rules.</p>
         <p class="tagline">Evaluation for Zero Undetected Risk in AI Networks</p>
       </div>
       <figure>
@@ -225,7 +225,22 @@ footer .brand span{font-size:1.15rem}
     </div>
   </section>
 
-  <section class="band" id="change">
+  <section class="band" id="risk">
+    <div class="wrap">
+      <div class="stack">
+        <span class="eyebrow">Who carries the risk</span>
+        <h2>When systems fail together, people lose their backup.</h2>
+        <p>If one lender's model turns you down, you can try another. If every lender relies on the same model, the same answer follows you everywhere. Researchers call this outcome homogenization. EZURAN asks where it happens and who it reaches first.</p>
+      </div>
+      <div class="values">
+        <div class="value"><h3>Patients and pharmacies</h3><p>When ordering agents at many pharmacies and distributors react to the same signal in the same way, a small change in demand can turn into a shortage on the shelf.</p></div>
+        <div class="value"><h3>People screened by AI</h3><p>Job seekers, borrowers and tenants can be turned down by every system at once when those systems share a model, the same data or the same reviewer.</p></div>
+        <div class="value"><h3>Places with few alternatives</h3><p>Small firms, farmers and public services where providers are few, including in Morocco and the wider MENA region, have the least room to switch when shared advice is wrong.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="change">
     <div class="wrap">
       <div class="stack">
         <span class="eyebrow">How we hope it changes</span>
@@ -245,13 +260,13 @@ footer .brand span{font-size:1.15rem}
         <div class="step end">
           <span class="when">What changes</span>
           <h3>Oversight that is independent in fact</h3>
-          <p>Companies, auditors and regulators can ask for evidence of independence, and set limits on how much critical work depends on one model.</p>
+          <p>Companies, auditors and regulators can ask for evidence of independence and set limits on how much critical work depends on one model. People affected can see those shared dependencies in public registries and plain-language reports, and question them.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band tint" id="branches">
+  <section class="band" id="branches">
     <div class="wrap">
       <div class="stack">
         <span class="eyebrow">One purpose, three branches</span>
@@ -280,7 +295,7 @@ footer .brand span{font-size:1.15rem}
     </div>
   </section>
 
-  <section class="band" id="with">
+  <section class="band tint" id="with">
     <div class="wrap">
       <div class="stack">
         <span class="eyebrow">Who we work with</span>
@@ -289,14 +304,14 @@ footer .brand span{font-size:1.15rem}
       </div>
       <div class="tabs" role="tablist" aria-label="Groups EZURAN works with" id="tabs"></div>
       <div class="panel" role="tabpanel" id="panel" aria-live="polite">
-        <div><span class="lbl">Who it includes</span><p id="p-who">University and independent researchers in AI safety, operations research, human factors and law.</p></div>
-        <div><span class="lbl">What EZURAN offers</span><p id="p-offer">Open testbeds with exact ground truth, shared measures of joint failure, and co-authored studies.</p></div>
-        <div><span class="lbl">What we ask</span><p id="p-ask">Run a study with us, test a method on our testbeds, or challenge our results.</p></div>
+        <div><span class="lbl">Who it includes</span><p id="p-who">People and small firms affected by AI decisions, especially where few alternatives exist.</p></div>
+        <div><span class="lbl">What EZURAN offers</span><p id="p-offer">Research questions shaped by real harms, and results shared in local languages.</p></div>
+        <div><span class="lbl">What we ask</span><p id="p-ask">Tell us where AI decisions fail you, and help us check whether our findings hold in your setting.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="band tint" id="work">
+  <section class="band" id="work">
     <div class="wrap">
       <div class="stack">
         <span class="eyebrow">Work</span>
@@ -329,7 +344,7 @@ footer .brand span{font-size:1.15rem}
     </div>
   </section>
 
-  <section class="band" id="how">
+  <section class="band tint" id="how">
     <div class="wrap">
       <div class="stack">
         <span class="eyebrow">How we work</span>
@@ -343,7 +358,7 @@ footer .brand span{font-size:1.15rem}
     </div>
   </section>
 
-  <section class="band tint" id="principles">
+  <section class="band" id="principles">
     <div class="wrap two">
       <div class="stack">
         <span class="eyebrow">Principles</span>
@@ -353,6 +368,8 @@ footer .brand span{font-size:1.15rem}
           <li>EZURAN never scores or certifies the AI systems of a client who pays it.</li>
           <li>Methods, code and data are published openly wherever partners allow.</li>
           <li>Funding sources are listed publicly.</li>
+          <li>Research questions start from who is harmed.</li>
+          <li>Results are shared in Arabic, French and English.</li>
         </ul>
       </div>
       <div class="stack">
@@ -371,7 +388,7 @@ footer .brand span{font-size:1.15rem}
     </div>
   </section>
 
-  <section class="band" id="contact">
+  <section class="band tint" id="contact">
     <div class="wrap founder">
       <div class="stack">
         <span class="eyebrow">Founder</span>
@@ -406,11 +423,11 @@ footer .brand span{font-size:1.15rem}
 
 <script>
 const groups = [
+  { name: "Communities", who: "People and small firms affected by AI decisions, especially where few alternatives exist.", offer: "Research questions shaped by real harms, and results shared in local languages.", ask: "Tell us where AI decisions fail you, and help us check whether our findings hold in your setting." },
   { name: "Researchers", who: "University and independent researchers in AI safety, operations research, human factors and law.", offer: "Open testbeds with exact ground truth, shared measures of joint failure, and co-authored studies.", ask: "Run a study with us, test a method on our testbeds, or challenge our results." },
   { name: "Funders", who: "Foundations, public research agencies and philanthropic programs focused on AI safety and governance.", offer: "A focused research agenda on a risk few groups measure, with open outputs and clear independence rules.", ask: "Fund a project, a testbed or a fellowship within one of the three branches." },
   { name: "Companies", who: "Teams that build or deploy AI agents and AI reviewers, especially in supply chains, health and finance.", offer: "Evidence on whether your checks are independent of the systems they check, in a research setting.", ask: "Share a realistic use case or data for a joint study. Paying clients are never scored by the research team." },
-  { name: "Policymakers", who: "Regulators, standards bodies and government AI offices in the United States, the Gulf and North Africa.", offer: "Plain-language briefs, measures that can go into rules, and comments on consultations.", ask: "Tell us which decisions you need evidence for, and test our proposals against your cases." },
-  { name: "Communities", who: "People and small firms affected by AI decisions, especially where few alternatives exist.", offer: "Research questions shaped by real harms, and results shared in local languages.", ask: "Tell us where AI decisions fail you, and help us check whether our findings hold in your setting." }
+  { name: "Policymakers", who: "Regulators, standards bodies and government AI offices in the United States, the Gulf and North Africa.", offer: "Plain-language briefs, measures that can go into rules, and comments on consultations.", ask: "Tell us which decisions you need evidence for, and test our proposals against your cases." }
 ];
 const tabs = document.getElementById("tabs");
 const who = document.getElementById("p-who"), offer = document.getElementById("p-offer"), ask = document.getElementById("p-ask");
